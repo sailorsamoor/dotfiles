@@ -31,15 +31,11 @@ git -C "$DOTFILES_DIR" submodule status |
         esac
     done
 
-echo "Checking Stow configuration..."
-
-if ! stow --no --verbose --dir="$DOTFILES_DIR" --target="$HOME" zsh; then
-    echo "Error: Stow preflight failed. Check file conflicts." >&2
-    exit 1
-fi
-
 echo "Deploying Zsh configuration..."
 
-stow --dir="$DOTFILES_DIR" --target="$HOME" zsh
+if ! stow --verbose --dir="$DOTFILES_DIR" --target="$HOME" zsh; then
+    echo "Error: Stow deployment failed." >&2
+    exit 1
+fi
 
 echo "Installation complete."
