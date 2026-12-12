@@ -195,8 +195,8 @@ sertnum() {
 }
 
 # Быстрое подключение (t - в терминале, c - графическое окно)
-alias ec='emacsclient -t'
-alias ecc='emacsclient -c -a ""'
+alias et='emacsclient -t'
+alias e='emacsclient -c -n -a -n ""'
 alias sshws="ssh 192.168.1.51"
 alias sshus="ssh sailorsamoor@192.168.1.70"
 alias cpus="scp * sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/bin/"
@@ -204,4 +204,5 @@ alias unzipall="for f in *.zip; do unzip "$f" -d "${f%.zip}"; done"
 alias mv2bin="for f in  * ; do scp "$f" sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/bin/; done"
 alias mv2rag="for f in  * ; do scp "$f" sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/; done"
 alias pyx="chmod u+x ~/bin/*.py; chmod u+x ./*.py"
+# Открытие файлов в работающем Emacs.
 alias cgit="git remote set-url origin git@github.com:sailorsamoor/dotfiles.git"

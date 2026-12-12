@@ -44,6 +44,7 @@ Desktop.ini
 # 4. Артефакты конкретных программ (если они лежат в пакетах)
 # ==========================================
 # Emacs
+*~
 *.elc
 eln-cache/
 elpa/
@@ -58,6 +59,7 @@ bookmarks
 .lsp-session-v1
 
 # Vim / Neovim
+*.swp
 *.spl
 *.sug
 .netrwhist
