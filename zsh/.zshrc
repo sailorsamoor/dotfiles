@@ -203,6 +203,7 @@ alias cpus="scp * sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/bin/"
 alias unzipall="for f in *.zip; do unzip "$f" -d "${f%.zip}"; done"
 alias mv2bin="for f in  * ; do scp "$f" sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/bin/; done"
 alias mv2rag="for f in  * ; do scp "$f" sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/; done"
-alias pyx="chmod u+x ~/bin/*.py; chmod u+x ./*.py"
+alias pyx="chmod u+x ~/bin/*.py; chmod u+x ./*.py; chmod u+x ~/bin/*.sh"
 # Открытие файлов в работающем Emacs.
 alias cgit="git remote set-url origin git@github.com:sailorsamoor/dotfiles.git"
+alias gba="git branch -a"
