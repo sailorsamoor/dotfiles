@@ -193,8 +193,27 @@ emacs-restart() {
 sertnum() {
 	openssl x509 -in $1 -text -noout | grep Serial -A 1 | sed 's/://g'
 }
-
 # Быстрое подключение (t - в терминале, c - графическое окно)
+
+### User functions
+
+add-alias-to-zsh() {
+    if [[ -z "$1" ]]; then
+        echo "Использование: add-alias-to-zsh 'alias key value'"
+        return 1
+    fi
+
+    local zshrc="$HOME/.zshrc"
+    cp "$zshrc" "${zshrc}.bak"
+
+    [[ -s "$zshrc" && -n "$(tail -c 1 "$zshrc")" ]] && echo "" >> "$zshrc"
+    RESULT=$(printf '%s' "$*" | sed -E 's/^([^[:blank:]]+)[[:blank:]]+(.*)/\1 "\2"/' | sed 's/[[:blank:]]/=/')
+    printf "%s\n" "alias $RESULT" >> "$zshrc"
+    source "$zshrc"
+
+    echo "Добавлено в $zshrc: $*"
+}
+
 alias et='emacsclient -t'
 alias e='emacsclient -c -n -a -n ""'
 alias sshws="ssh 192.168.1.51"
@@ -203,7 +222,9 @@ alias cpus="scp * sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/bin/"
 alias unzipall="for f in *.zip; do unzip "$f" -d "${f%.zip}"; done"
 alias mv2bin="for f in  * ; do scp "$f" sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/bin/; done"
 alias mv2rag="for f in  * ; do scp "$f" sailorsamoor@192.168.1.70:/home/sailorsamoor/rag/; done"
-alias pyx="chmod u+x ~/bin/*.py; chmod u+x ./*.py; chmod u+x ~/bin/*.sh"
-# Открытие файлов в работающем Emacs.
-alias cgit="git remote set-url origin git@github.com:sailorsamoor/dotfiles.git"
+alias pyx="chmod u+x ~/bin/*.py; chmod u+x ~/bin/*.sh"
 alias gba="git branch -a"
+alias gdp=~/bin/get_diff_projects.sh
+alias aalias="add-alias-to-zsh"
+alias ga.="git add ."
+alias gds="/home/sailorsamoor/bin/git-dirty-status.sh"
