@@ -1,4 +1,4 @@
-export PATH="/usr/local/bin:/usr/local/sbin:$HOME/.local/bin:$PATH"
+export PATH="/usr/local/bin:/usr/local/sbin:$HOME/.local/bin:$HOME/dotfiles/secrets/bin:$PATH"
 export WORKON_HOME=$HOME/.virtualenvs
 export PROJECT_HOME=$HOME/Devel
 
@@ -182,7 +182,6 @@ if [[ -f /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]
     source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi   
 
-export DEEPSEEK_API_KEY="sk-26c191d4f3ba4e22ae3426b9d8b53f98"
 
 ### User functions
 

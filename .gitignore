@@ -1,16 +1,23 @@
-
-# Private configuration
-/zsh/.config/zsh/secrets.zsh
-
 # ==========================================
 # 1. Безопасность и локальные настройки
 # ==========================================
 # Приватные SSH-ключи и локальные переопределения
 *.pem
 *.key
+# KeePassXC databases
+*.kdbx
+# KeePassXC backups
+*.kdbx-*
 id_rsa*
 id_ed25519*
-*secret*
+# Secret values and local secret stores
+/secrets/**/.env
+/secrets/**/*.env
+/secrets/**/*.key
+/secrets/**/*.pem
+
+# Local secret files
+/zsh/.config/zsh/secrets.zsh
 *token*
 *.env
 *.local
@@ -71,3 +78,5 @@ lazy-lock.json
 .zcompdump*
 plugins/
 
+# Vim persistent undo files
+/vim/.vim/undo/**
