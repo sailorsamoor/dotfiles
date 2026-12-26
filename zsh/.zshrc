@@ -184,6 +184,8 @@ fi
 
 export DEEPSEEK_API_KEY="sk-26c191d4f3ba4e22ae3426b9d8b53f98"
 
+### User functions
+
 # Перезапустить сервер Emacs одной командой
 emacs-restart() {
     emacsclient --eval "(kill-emacs)" 2>/dev/null
@@ -195,11 +197,10 @@ sertnum() {
 }
 # Быстрое подключение (t - в терминале, c - графическое окно)
 
-### User functions
 
 add-alias-to-zsh() {
     if [[ -z "$1" ]]; then
-        echo "Использование: add-alias-to-zsh 'alias key value'"
+        echo "Usage: add-alias-to-zsh 'alias key value'"
         return 1
     fi
 
@@ -213,6 +214,15 @@ add-alias-to-zsh() {
 
     echo "Добавлено в $zshrc: $*"
 }
+
+git-commit-m() {
+	if [[ $ -eq 0 ]]; then
+	    echo "Usage: git-commit-m <message>" >&2
+	    exit 0
+	fi
+	git commit -m "$*"
+}
+
 
 alias et='emacsclient -t'
 alias e='emacsclient -c -n -a -n ""'
